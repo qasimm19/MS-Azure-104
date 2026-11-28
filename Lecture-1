@@ -1,0 +1,443 @@
+# **Microsoft Azure AZ-104 – Virtual Machines (VM)**
+
+## **Complete Lecture with Real-Time Industry Stories**
+
+
+
+AZ-104 Administrator Level
+
+Practical + Real-World Scenarios
+
+
+
+**Lecture Objective:** Students should understand how Azure Virtual Machines work, how companies use them in production environments, and how an Azure Administrator manages them in real-world situations.
+
+## **1. What is an Azure Virtual Machine?**
+
+An Azure Virtual Machine (VM) is a virtual computer hosted in Microsoft's Azure Cloud.
+
+Just like a physical computer, a VM has:
+
+- CPU (Processing Power)
+- RAM (Memory)
+- Storage (Disk)
+- Operating System (Windows/Linux)
+- Network Interface Card (NIC)
+- Public or Private IP Address
+
+**Simple Example:**
+
+Imagine Cyberwing Solutions wants to host a website. Instead of purchasing a physical server, the company creates an Ubuntu Linux VM in Azure.
+
+The company can install:
+
+- Nginx or Apache
+- MySQL Database
+- Docker
+- Jenkins
+- Monitoring tools
+
+The website runs on Azure infrastructure without purchasing physical hardware.
+
+[Run a Windows VM on Azure - Azure Architecture Center | Microsoft Learn](https://images.openai.com/static-rsc-4/2xpNoFWvMqwPeL2Kz60Dc7wBL_YukNWa1dK8Gxe9GJj_lbnGFn4kCk-jyHwoF9iO_f3n8O0rOeHdrD22qiBIwvkh-iPAXgn4em1D0LxGL4gPPgKxysrhvORsCd6NdIWrC-JaWU4JqFPry9dZstT_BZgVfYaUd1PJXLY4we0Y7yU?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/n-tier/windows-vm?utm_source=chatgpt.com)
+
+## **2. Real-Time Story: Company Launches an E-Commerce Website**
+
+Imagine a company called TechStore.
+
+TechStore wants to launch an online shopping website.
+
+Initially, they have:
+
+- 5,000 daily visitors.
+- A website running on Ubuntu.
+- A MySQL database.
+- 2 developers.
+
+The company decides to deploy its infrastructure on Azure.
+
+**What does the Azure Administrator do?**
+
+1. Creates an Azure Resource Group.
+2. Creates an Ubuntu Virtual Machine.
+3. Selects VM size (2 vCPU, 8 GB RAM).
+4. Creates an OS disk.
+5. Configures Virtual Network.
+6. Assigns a Private IP.
+7. Configures Network Security Group (NSG).
+8. Connects to the VM through SSH.
+9. Installs Nginx.
+10. Deploys the website.
+
+[Deploying a Simple Web Server on Azure: A First-Principles Cloud Infrastructure Build | by Kevwe Ebireri | Medium](https://images.openai.com/static-rsc-4/By9oPlmkgX5hwATTEi07m7ZoFyKz3GOjYdL71ifI4HaV0jYGlZoDZoaGo8gcIF8D81CVPAl1jZb1AHc4WT5eZ5X5NaALSvcH5gra4B3I_WJ4ckxeIchR_en9I1cooGqqrhuHXeDssYk4xmcrVbyy3qwocBLaK3kzOWOcHybDoyE?purpose=inline)
+
+[medium.com](https://medium.com/%40kevwe.ebireri/deploying-a-simple-cloud-web-server-on-microsoft-azure-c3a790c48b40?utm_source=chatgpt.com)
+
+**Question for Students:** Why do we need a Network Security Group when creating a VM?
+
+Answer: To control incoming and outgoing network traffic.
+
+For example:
+
+| Port | Purpose | Access        |
+| ---- | ------- | ------------- |
+| 22   | SSH     | Admin IP only |
+| 80   | HTTP    | Public        |
+| 443  | HTTPS   | Public        |
+| 3389 | RDP     | Admin IP only |
+
+Never expose SSH or RDP to the entire internet unnecessarily.
+
+## **3. Azure VM Sizes – Real-Time Business Scenario**
+
+Imagine your company is running a web application.
+
+Initially, it receives 100 users per day. Later, traffic increases to 50,000 users per day.
+
+The existing VM starts becoming slow.
+
+As an Azure Administrator, you need to select an appropriate VM size.
+
+Azure provides different VM families:
+
+[Azure VMs explained: Understanding VM SKUs and attributes - Nerdio](https://images.openai.com/static-rsc-4/19r8CNUpB_hUMxyIKadsQeZoot_MLVP6kaYlejbAn2kMFwe1TVvyWdImpSCIgYdrCz_0Ea0u3uqIuuKAfBJDWBVmvocpsD5n-8unHOgsLquZtmiOzzt41HRt1ONKhszvTayLzlKC72cIFFcZSLbEv-GGRfFwsMoEvf3WJcXz1EM?purpose=inline)
+
+[在 Azure 入口網站（預覽）中部署 SQL Server 虛擬機器並使用高級 SSD v2 - SQL Server on Azure VMs | Microsoft Learn](https://images.openai.com/static-rsc-4/Q9X7F7XlOkfRQg6ZcO9GdI-xCn52PL-CWyZVxR1b9bSguMRmTHCS0j3uLmF63gUoUf3f_2XuTneZODKdjo5lqonJDwTL5HIl0oXUvgk4qG3yugSZ_PII95u0FEMOVayeIxPJMLx62dbSmnkQU1cS-Zbq_e8PoZp_MjIlTZ_Xxf0?purpose=inline)
+
+[Boost CAE Tool Performance with GPU Acceleration  - Digital Engineering 24/7](https://images.openai.com/static-rsc-4/6hYeuP3NHL4xMSms_rIKGPG_QCp78aBucuPRddVfOH7woPuO6mQMp0BUmwVLwBveShggpY8r2kgUw4orXfOPAGn4cZHTfpTx0btcBR6kpFZgZhbn0vsRwiyvr4Qravz3lTq_1ysOk8S3NV41zuhdftkdvRw3opYVvXL2Hqp2zNg?purpose=inline)
+
+9
+
+| VM Family | Purpose             | Real-Time Example          |
+| --------- | ------------------- | -------------------------- |
+| B-Series  | Burstable workloads | Small websites             |
+| D-Series  | General purpose     | Application servers        |
+| E-Series  | Memory optimized    | Large databases            |
+| F-Series  | Compute optimized   | CPU-intensive applications |
+| N-Series  | GPU optimized       | AI and machine learning    |
+
+**Interview Question:** A company runs a database requiring 128 GB RAM. Which VM family would you consider?
+
+Answer: E-Series (Memory Optimized), depending on the database workload and supported VM configuration.
+
+## **4. Real-Time Story: Production Server Goes Down**
+
+Imagine a company named ABC Technologies.
+
+Their production website is running on an Azure VM.
+
+One morning, users report:
+
+- Website is not opening.
+- SSH connection is failing.
+- Application is unavailable.
+
+The Azure Administrator investigates.
+
+**Step 1: Check VM Status**
+
+Azure Portal → Virtual Machines → Select VM → Overview.
+
+Check whether the VM is running.
+
+**Step 2: Check CPU and Memory**
+
+Azure Portal → Monitoring → Metrics.
+
+Check CPU percentage and other available monitoring metrics.
+
+**Step 3: Check Network Security Group**
+
+Verify whether port 22, 80 or 443 is allowed as required.
+
+**Step 4: Check Boot Diagnostics**
+
+Azure Portal → VM → Help → Boot diagnostics.
+
+Check screenshots and serial logs where available.
+
+**Step 5: Restart or Redeploy**
+
+If appropriate, restart the VM or use redeploy after investigating the underlying issue.
+
+[Azure-Startdiagnose - Azure Virtual Machines | Microsoft Learn](https://images.openai.com/static-rsc-4/HWNl-1hs8yqFD2W6y73E0S5GhTrhzzT9LtnUxaNmhkCL9haHkKfHLx6c5WAhXXhUA13a-QDbuZkD-s5gy5f_Ooplm9N3bGXU5sKqY5GgvSqO3XkJEu3JeXabg0zjtZZraQTwHjMm1x1GTkj8YaVfCM1sX8ssm9RMZgABjjSjmMw?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/de-de/azure/virtual-machines/boot-diagnostics?utm_source=chatgpt.com)
+
+**Class Discussion:** If a VM is running but the website is not accessible, does that mean the VM is healthy?
+
+No. The VM can be running while the application, web server, firewall or networking is failing.
+
+## **5. Azure VM Storage – Real-Time Story**
+
+Imagine a company has deployed a Windows Server VM with a 128 GB OS disk.
+
+After installing applications and updates, the disk becomes full.
+
+Users start reporting application errors.
+
+What should an Azure Administrator do?
+
+1. Open Azure Portal.
+2. Select the Virtual Machine.
+3. Navigate to Disks.
+4. Select the OS disk.
+5. Increase disk capacity if required.
+6. Extend the partition and filesystem inside the operating system.
+
+Azure VM disks include:
+
+| Disk Type      | Purpose                              |
+| -------------- | ------------------------------------ |
+| OS Disk        | Stores operating system              |
+| Data Disk      | Stores application and business data |
+| Temporary Disk | Temporary local storage              |
+
+[Azure Virtual Machine - DCLessons](https://images.openai.com/static-rsc-4/QnwAgf9a4llgMZYUzXDOKbyZRO4tM2Bt0S6odV6FFqb73ZLXjUIGiwntpzE2R-8H4m15fXAZTdRySEnOONSsCi6Hebln_yZCMqzVAg3siyyx-VEAdKP5sBhUyv2SKOWJUpBaARkdF1HQ4-6ktch4J09T2lbs_uYWGU6qWB-bl3c?purpose=inline)
+
+[dclessons.com](https://www.dclessons.com/azure-virtual-machine?utm_source=chatgpt.com)
+
+**Important:** Temporary disk data is not persistent. Never store critical business data on it.
+
+## **6. Real-Time Story: Company Wants to Reduce Azure Bills**
+
+Imagine a company has 10 Azure VMs.
+
+Some servers are used only during office hours.
+
+But the company keeps all VMs running 24/7.
+
+The monthly Azure bill becomes very high.
+
+The Azure Administrator identifies unused VMs and implements a cost optimization strategy.
+
+**Solution:**
+
+- Stop and deallocate development VMs after working hours.
+- Select appropriate VM sizes.
+- Use Azure Reservations or Savings Plans for suitable predictable workloads.
+- Monitor unused disks and public IP addresses.
+- Configure automatic shutdown for development VMs.
+
+[Price Guidance & Managing Costs - SQL Server on Azure VMs | Microsoft Learn](https://images.openai.com/static-rsc-4/cDaxJMg0hMHL6JfN0QhBRHsqdpTFdiuk6tN_OEU9vxkERIwgqXY4qLjSSdq3MeoqJSMHmEp5lho82rHdjBEOwMVkXDMeBn5RgSu9buxxV9rgPplSBbUWLPv2PZI8xwcMKMuNs5GrkLIl_HJxg4Eh_0owqgoYB2TW9Kfr5OVeFGY?purpose=inline)
+
+[learn.microsoft.com](https://learn.microsoft.com/th-th/azure/azure-sql/virtual-machines/windows/pricing-guidance?view=azuresql\&utm_source=chatgpt.com)
+
+**Important AZ-104 Concept:**
+
+Stopping the operating system from inside the VM is not necessarily the same as stopping and deallocating it through Azure.
+
+Compute billing generally stops when the VM is deallocated, although storage and other resources can still incur charges.
+
+## **7. High Availability – Real-Time Company Scenario**
+
+Imagine an online banking application running on one Azure VM.
+
+If that VM fails, the banking application becomes unavailable.
+
+The company wants to improve availability.
+
+Azure provides two important concepts:
+
+**Availability Sets**
+
+Protect VMs against certain hardware failures and planned maintenance events through fault and update domains.
+
+**Availability Zones**
+
+Deploy VMs across physically separate datacenter locations within a supported Azure region.
+
+[Describe core Azure services | Microsoft Press Store](https://images.openai.com/static-rsc-4/3iVtNBCDIwNNarPjXvhohhvQpSgZq20hrbIhtEze3CtWSMGGQf409e6PWM61z8yI97d78GZYyaaX8tEhIpgrt40XUuxl7UwGaRVO2iTuLEvHEONWUE4y7Qp0cTb-AfB4yUwLH_n7EHnwyawdVTSS_JphzqIA_pQggpqZAubP9hE?purpose=inline)
+
+[microsoftpressstore.com](https://www.microsoftpressstore.com/articles/article.aspx?p=3089310\&seqNum=2\&utm_source=chatgpt.com)
+
+| Feature        | Availability Set                | Availability Zone         |
+| -------------- | ------------------------------- | ------------------------- |
+| Protection     | Hardware and maintenance events | Datacenter-level failures |
+| Infrastructure | Shared datacenter               | Separate datacenters      |
+| Deployment     | Multiple VMs                    | Multiple zones            |
+| Use case       | Traditional HA                  | Higher resilience         |
+
+**Interview Question:** If one datacenter goes down, which option provides stronger protection?
+
+Answer: Availability Zones, when the application is deployed across multiple zones with appropriate redundancy.
+
+## **8. Azure VM Backup – Real-Time Story**
+
+Imagine an employee accidentally deletes important files from a production server.
+
+The company needs to recover the data.
+
+An Azure Administrator can configure Azure Backup through a Recovery Services vault.
+
+Typical process:
+
+1. Create a Recovery Services vault.
+2. Configure backup policy.
+3. Enable backup for the VM.
+4. Configure retention.
+5. Run a backup.
+6. Perform a restore when required.
+
+[MySQL Cloud Backup and Restore Scenarios Using Microsoft Azure | Severalnines](https://images.openai.com/static-rsc-4/befT4jfbKB0fjrIv5j-BvLGIRgS31h9vKtHYveZh8dfalWsMku_PAtxrGA_5xz_8KJsx8sYh7yCy_A9eU_Sq2g_J-OqkEObGEfoDyFIhNJP51CGpzVxZzjVU2SwtABtoUq4BfdJkEoC2fENwEXgI76n_HPMeVMo2_Ibllq4dbes?purpose=inline)
+
+[severalnines.com](https://severalnines.com/blog/mysql-cloud-backup-and-restore-scenarios-using-microsoft-azure/?utm_source=chatgpt.com)
+
+**Ask Students:** If someone deletes an entire VM, can we recover it?
+
+Yes, if suitable backups exist and the required backup data is retained.
+
+## **9. Practical Lab – Create Your First Azure VM**
+
+Student Hands-on Lab
+
+[Step into the Cloud: How to Create a Windows 11 Virtual Machine on Azure - DEV Community](https://images.openai.com/static-rsc-4/Jp6RRLkw60FIJ19-OxQmNS8Ddel9B57yUyv3tKOLDuUo_gHmOXtWcu-FccZYWS4STf0Iw5ptaOzq2UMy46kERVgcqPe7FWblmWZlKJv5CWUSl24o_obDWBnKP80z-f3wp9ppPW9V9Kp5uVQVvx51asqBTiFMf3Z-P5cE1Gs-jfQ?purpose=inline)
+
+[dev.to](https://dev.to/under2wenty/step-into-the-cloud-how-to-create-a-windows-11-virtual-machine-on-azure-3lal?utm_source=chatgpt.com)
+
+**Lab Scenario:** Cyberwing Solutions needs an Ubuntu server to host a company website.
+
+Follow these steps:
+
+| Step           | Configuration             |
+| -------------- | ------------------------- |
+| Resource Group | RG-Cyberwing              |
+| VM Name        | CW-WebServer01            |
+| Region         | Select available region   |
+| Image          | Ubuntu Server LTS         |
+| Size           | B-series suitable for lab |
+| Authentication | SSH Public Key            |
+| OS Disk        | Standard SSD              |
+| Public IP      | Enabled for lab           |
+| NSG            | Allow SSH from your IP    |
+| Inbound Port   | 22                        |
+
+### **Connect to your VM**
+
+From your local Linux terminal:
+
+```
+ssh azureuser@PUBLIC_IP
+```
+
+Update Ubuntu:
+
+```
+sudo apt update
+sudo apt upgrade -y
+```
+
+Install Nginx:
+
+```
+sudo apt install nginx -y
+```
+
+Check Nginx:
+
+```
+sudo systemctl status nginx
+```
+
+Test your website:
+
+```
+http://PUBLIC_IP
+```
+
+You should see the Nginx welcome page.
+
+[How to Install Nginx on Ubuntu 24.04 LTS (Step by Step)](https://images.openai.com/static-rsc-4/O_yBkXJUNrq7TIZt0tclLiIGx2Zjry1dRFcpOu7DSOzE0zbnk8Xqxchc4PpmLksjC5bh9tP9W-TDZ0zm51RMN36JGrREd2h5U3zgubjGHqC8Q3wyj9WpYYVAUwaMK-GUT5GLsd10R29vXJoAiv2P0DYi27YiDW3mLhBlpDl9nNE?purpose=inline)
+
+[linuxtechi.com](https://www.linuxtechi.com/install-nginx-web-server-on-ubuntu/?utm_source=chatgpt.com)
+
+Remember to deallocate your lab VM when finished.
+
+## **10. AZ-104 Exam Preparation – Scenario-Based Questions**
+
+**Test your understanding**
+
+0/5 answered
+
+**Q1. A company wants to protect two VMs against datacenter-level failure. What should you configure?**
+
+Availability Set
+
+Availability Zones
+
+Proximity Placement Group
+
+NSG
+
+**Q2. A VM is running but users cannot connect through SSH. What should you check first?**
+
+Azure Backup
+
+NSG inbound rules and network connectivity
+
+VM size
+
+Disk type
+
+**Q3. A development VM is used only from 9 AM to 5 PM. How can you reduce compute costs?**
+
+Increase RAM
+
+Enable automatic shutdown and deallocation
+
+Create another VM
+
+Change its hostname
+
+**Q4. A database server needs high memory capacity. Which VM family should you consider?**
+
+B-Series
+
+F-Series
+
+E-Series
+
+N-Series
+
+**Q5. Where should you store persistent application data?**
+
+Temporary Disk
+
+Data Disk
+
+RAM
+
+Cache
+
+Submit Answers
+
+## **11. Real-World Projects for Students**
+
+After this lecture, assign these projects:
+
+1. **Web Server Project:** Deploy an Ubuntu VM and host a website using Nginx.
+2. **Windows Server Project:** Create a Windows Server VM and configure Remote Desktop securely.
+3. **Backup Project:** Configure Azure Backup and perform a file or VM recovery.
+4. **High Availability Project:** Deploy two VMs across Availability Zones and configure a Load Balancer.
+5. **Cost Optimization Project:** Configure automatic shutdown and analyze VM costs.
+
+## **Recommended Lecture Sequence**
+
+For AZ-104, teach Virtual Machines in this order:
+
+1. VM creation and configuration.
+2. VM sizes and availability.
+3. Disks and storage.
+4. Networking and NSGs.
+5. VM connectivity (SSH/RDP).
+6. VM resizing and redeployment.
+7. VM backup and recovery.
+8. Availability Sets and Zones.
+9. Monitoring and troubleshooting.
+10. Cost optimization.
+
+**Trainer Tip:** Har topic ke baad students ko ek real company scenario dein. Unse poochein: "Agar aap Azure Administrator hain, to is problem ko kaise solve karenge?"
+
+This approach helps students understand not just Azure Portal, but actual AZ-104 administration and production troubleshooting.
